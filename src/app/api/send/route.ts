@@ -7,12 +7,7 @@ export async function POST(req: Request) {
 
     // Add logging for debugging
     console.log('API Key present:', !!process.env.RESEND_API_KEY);
-    console.log('Form data received:', {
-        first_name,
-        last_name,
-        email,
-        message,
-    });
+    // to make a change
 
     try {
         const res = await fetch('https://api.resend.com/emails', {
