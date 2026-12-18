@@ -10,7 +10,7 @@ const nextConfig = {
         ],
     },
     eslint: {
-        ignoreDuringBuilds: true, // Disable ESLint during builds
+        ignoreDuringBuilds:false, // Disable ESLint during builds
     },
 };
 

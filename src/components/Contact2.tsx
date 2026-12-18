@@ -45,16 +45,16 @@ export default function ContactPage() {
             });
         } catch (err) {
             setError(`Failed to send message. Please try again later. ${err}`);
+        } finally {
+            setLoading(false);
         }
-
-        setLoading(false);
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-black px-6 font-[Montserrat] ">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-black px-6 font-[Montserrat]">
             <div className="max-w-2xl w-full bg-black p-8 rounded-lg shadow-lg">
                 <h1 className="text-4xl font-bold text-white pt-[40px] sm:pt-0">
-                    Let's Get to Work!{' '}
+                    Let's Get to Work!
                 </h1>
                 <p className="text-lg text-gray-400 mt-2">
                     Your next project is just a message away. Whether you have a
@@ -64,7 +64,19 @@ export default function ContactPage() {
                     let's get started.
                 </p>
 
-                <form className="mt-6">
+                {success && (
+                    <div className="mt-4 p-4 bg-green-900 text-green-200 rounded-lg">
+                        {success}
+                    </div>
+                )}
+
+                {error && (
+                    <div className="mt-4 p-4 bg-red-900 text-red-200 rounded-lg">
+                        {error}
+                    </div>
+                )}
+
+                <form className="mt-6" onSubmit={handleSubmit}>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="block text-sm font-medium text-gray-400">
@@ -73,6 +85,8 @@ export default function ContactPage() {
                             <input
                                 type="text"
                                 name="first_name"
+                                value={formData.first_name}
+                                onChange={handleChange}
                                 placeholder="Type name here..."
                                 className="mt-1 p-3 w-full bg-[#2C2C2C] text-white border border-gray-600 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500"
                                 required
@@ -85,7 +99,10 @@ export default function ContactPage() {
                             <input
                                 type="text"
                                 name="last_name"
+                                value={formData.last_name}
+                                onChange={handleChange}
                                 className="mt-1 p-3 w-full bg-[#2C2C2C] text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
+                                required
                             />
                         </div>
                     </div>
@@ -97,6 +114,8 @@ export default function ContactPage() {
                         <input
                             type="email"
                             name="email"
+                            value={formData.email}
+                            onChange={handleChange}
                             className="mt-1 p-3 w-full bg-[#2C2C2C] text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
                             required
                         />
@@ -108,6 +127,8 @@ export default function ContactPage() {
                         </label>
                         <textarea
                             name="message"
+                            value={formData.message}
+                            onChange={handleChange}
                             className="mt-1 p-3 w-full bg-[#2C2C2C] text-white border border-gray-600 rounded-lg h-24 focus:outline-none focus:ring-2 focus:ring-gray-500"
                             required
                         ></textarea>
@@ -115,9 +136,10 @@ export default function ContactPage() {
 
                     <button
                         type="submit"
-                        className="mt-6 bg-white text-black px-6 py-3 rounded-full text-lg font-semibold border-2 border-gray-600 hover:bg-gray-700 transition"
+                        disabled={loading}
+                        className="mt-6 bg-white text-black px-6 py-3 rounded-full text-lg font-semibold border-2 border-gray-600 hover:bg-gray-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                        SEND
+                        {loading ? 'SENDING...' : 'SEND'}
                     </button>
                 </form>
             </div>
